@@ -1,7 +1,9 @@
 """Optional, read-only paper tracker providers. No automatic discovery."""
 from datetime import datetime, timezone
 
-_providers = {}
+from core.research.xs_reversal_tracker import summary
+
+_providers = {"xs_reversal": summary}
 
 def register(name, provider):
     if not name or name in _providers or not callable(provider):

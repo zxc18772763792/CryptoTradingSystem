@@ -19,7 +19,7 @@ ASSET_VERSIONS: Final[dict[str, int]] = {
     "js/arbitrage.js": 1,
     "css/arbitrage.css": 1,
     "js/dashboard_alpha.js": 1,
-    "js/research_trackers.js": 43,
+    "js/research_trackers.js": 44,
     "js/research_desk.js": 7,
     "js/telegram_sentiment_v2.js": 1,
     "js/ui_presentation.js": 9,
