@@ -1,0 +1,186 @@
+# Binance USD-M cross-sectional long/short defaults.
+
+timeframe: "5m"
+exchange: "binance"
+market_type: "future"
+
+universe_symbols:
+  - "BTC/USDT"
+  - "ETH/USDT"
+  - "BNB/USDT"
+  - "SOL/USDT"
+  - "XRP/USDT"
+  - "DOGE/USDT"
+  - "ADA/USDT"
+  - "AVAX/USDT"
+  - "LINK/USDT"
+  - "DOT/USDT"
+  - "TRX/USDT"
+  - "LTC/USDT"
+  - "BCH/USDT"
+  - "NEAR/USDT"
+  - "APT/USDT"
+  - "ARB/USDT"
+  - "OP/USDT"
+  - "INJ/USDT"
+  - "AAVE/USDT"
+  - "SUI/USDT"
+
+rebalance_bars: 288
+rebalance_offset_bars: 0
+long_quantile: 0.2
+short_quantile: 0.2
+max_symbol_weight: 0.10
+max_portfolio_leverage: 1.0
+min_quote_volume: 0.0
+min_universe_size: 5
+allow_long: true
+allow_short: true
+reverse_on_signal: true
+allow_pyramiding: false
+
+fee_bps_per_side: 5.0
+min_slippage_bps_per_side: 2.0
+slippage_range_multiplier: 0.08
+max_slippage_bps_per_side: 20.0
+
+max_abs_return: 0.0
+max_range_bps: 0.0
+funding_abs_threshold: 0.0
+blacklist_symbols: []
+
+strategies:
+  residual_mom_48h:
+    class: "ResidualMom48hStrategy"
+    lookback_bars: 576
+    direction: "low"
+  ret_24h:
+    class: "Ret24hReversalStrategy"
+    lookback_bars: 288
+    direction: "low"
+  rel_ret_24h:
+    class: "RelRet24hReversalStrategy"
+    lookback_bars: 288
+    direction: "low"
+  close_location_48h:
+    class: "CloseLocation48hStrategy"
+    lookback_bars: 576
+    direction: "high"
+    execution_mode: "spread_high_minus_low"
+  return_entropy_4h:
+    class: "ReturnEntropy4hStrategy"
+    timeframe: "1h"
+    lookback_bars: 4
+    rebalance_bars: 24
+    horizon_bars: 48
+    direction: "low"
+    execution_mode: "spread_low_minus_high"
+  false_breakout_supply_24h:
+    class: "FalseBreakoutSupply24hStrategy"
+    timeframe: "1h"
+    lookback_bars: 24
+    rebalance_bars: 24
+    horizon_bars: 72
+    direction: "low"
+    execution_mode: "short_low"
+  range_asymmetry_48h:
+    class: "RangeAsymmetry48hStrategy"
+    lookback_bars: 576
+    direction: "low"
+    execution_mode: "spread_low_minus_high"
+  session_asia_flow_24h:
+    class: "SessionAsiaFlow24hStrategy"
+    lookback_bars: 288
+    direction: "low"
+    execution_mode: "spread_low_minus_high"
+  session_flow_rotation_24h:
+    class: "SessionFlowRotation24hStrategy"
+    lookback_bars: 288
+    direction: "low"
+    execution_mode: "spread_low_minus_high"
+  volume_weighted_return_24h:
+    class: "VolumeWeightedReturn24hStrategy"
+    lookback_bars: 288
+    direction: "low"
+    execution_mode: "spread_low_minus_high"
+  wick_imbalance_48h:
+    class: "WickImbalance48hStrategy"
+    lookback_bars: 576
+    direction: "low"
+    execution_mode: "short_low"
+  turnover_entropy_48h:
+    class: "TurnoverEntropy48hStrategy"
+    timeframe: "15m"
+    lookback_bars: 192
+    rebalance_bars: 96
+    horizon_bars: 192
+    direction: "high"
+    execution_mode: "short_high"
+  body_volume_corr_24h:
+    class: "BodyVolumeCorr24hStrategy"
+    lookback_bars: 288
+    direction: "low"
+    execution_mode: "spread_low_minus_high"
+  corr_breakdown_24h_72h:
+    class: "CorrBreakdown24h72hStrategy"
+    lookback_bars: 864
+    direction: "high"
+    execution_mode: "short_high"
+  extreme_recency_48h:
+    class: "ExtremeRecency48hStrategy"
+    lookback_bars: 576
+    direction: "high"
+    execution_mode: "short_high"
+  up_down_beta_spread_24h_72h:
+    class: "UpDownBetaSpread24h72hStrategy"
+    lookback_bars: 864
+    direction: "low"
+    execution_mode: "spread_low_minus_high"
+  directional_range_efficiency_48h:
+    class: "DirectionalRangeEfficiency48hStrategy"
+    lookback_bars: 576
+    direction: "low"
+    execution_mode: "spread_low_minus_high"
+  cross_sectional_stress_4h:
+    class: "CrossSectionalStress4hStrategy"
+    timeframe: "1h"
+    lookback_bars: 4
+    rebalance_bars: 24
+    horizon_bars: 72
+    direction: "low"
+    execution_mode: "spread_low_minus_high"
+  sign_imbalance_4h:
+    class: "SignImbalance4hStrategy"
+    timeframe: "1h"
+    lookback_bars: 4
+    rebalance_bars: 24
+    horizon_bars: 48
+    direction: "high"
+    execution_mode: "long_high"
+  vwap_slope_24h:
+    class: "VWAPSlope24hStrategy"
+    lookback_bars: 288
+    direction: "low"
+    execution_mode: "spread_low_minus_high"
+  vwap_gap_48h:
+    class: "VWAPGap48hStrategy"
+    lookback_bars: 576
+    direction: "low"
+    execution_mode: "spread_low_minus_high"
+  relative_vol_shock_24h:
+    class: "RelativeVolShock24hStrategy"
+    lookback_bars: 288
+    rebalance_bars: 144
+    horizon_bars: 144
+    direction: "low"
+    execution_mode: "short_low"
+  lead_market_response_24h_72h:
+    class: "LeadMarketResponse24h72hStrategy"
+    lookback_bars: 864
+    direction: "low"
+    execution_mode: "spread_low_minus_high"
+  break_count_balance_24h:
+    class: "BreakCountBalance24hStrategy"
+    lookback_bars: 288
+    direction: "low"
+    execution_mode: "spread_low_minus_high"

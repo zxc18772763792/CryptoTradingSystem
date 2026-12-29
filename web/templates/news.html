@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% set page_build = ui_build() if ui_build is defined else '' %}
+    <title>新闻中心 - 加密交易系统</title>
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+    <script src="{{ static_asset_url('vendor/plotly-2.35.2.min.js') }}"
+            integrity="sha384-cCVCZkAjYNxaYKbM8lsArLznDF/SvMFr1jcZrvOpSTCa0W40ZAdLzHCEulnUa5i7"
+            crossorigin="anonymous"></script>
+    <script src="{{ static_asset_url('js/market_display.js') }}"></script>
+    <link rel="stylesheet" href="{{ static_asset_url('css/style.css') }}&amp;build={{ page_build }}">
+</head>
+<body class="app-page news-page">
+    <div class="container app-shell">
+        <header class="page-header">
+            <div class="brand-lockup">
+                <svg class="brand-mark" aria-hidden="true" viewBox="0 0 36 36"><path d="M2 12 16 4v8L2 20zm0 12 22-13v9L2 33z"/><path fill="var(--positive)" d="m14 30 20-12V4l-6 4v7l-14 8z"/></svg>
+                <h1>新闻中心</h1>
+            </div>
+            <div class="status-bar">
+                <span id="news-health-badge" class="status-badge">加载中...</span>
+                <span class="u-hint">页面时区：上海时间 (UTC+8)</span>
+                <span id="news-now-time"></span>
+                <a class="page-link-btn" href="/">仪表盘</a>
+                <a class="page-link-btn" href="/ai">AI 研究</a>
+            </div>
+        </header>
+
+        <main>
+            <div class="grid news-layout">
+                <div class="card news-card news-card-summary">
+                    <h3>新闻概览</h3>
+                    <div class="inline-actions" style="margin-bottom: 8px;">
+                        <label class="u-hint">统计周期</label>
+                        <select id="news-summary-granularity" style="width: 140px;">
+                            <option value="feed">当前列表</option>
+                            <option value="5m">5m</option>
+                            <option value="15m">15m</option>
+                            <option value="1h" selected>1h</option>
+                            <option value="4h">4h</option>
+                            <option value="1d">1d</option>
+                        </select>
+                        <span id="news-summary-gran-meta" class="u-hint">-</span>
+                    </div>
+                    <div id="news-summary-metrics" class="metrics">
+                        <div class="metric">
+                            <span class="label" id="news-events-label">总数</span>
+                            <span class="value total" id="news-events-count">0</span>
+                        </div>
+                        <div class="metric">
+                            <span class="label" id="news-positive-label">利好</span>
+                            <span class="value positive" id="news-positive-count">0</span>
+                        </div>
+                        <div class="metric">
+                            <span class="label" id="news-neutral-label">中性</span>
+                            <span class="value neutral" id="news-neutral-count">0</span>
+                        </div>
+                        <div class="metric">
+                            <span class="label" id="news-negative-label">利空</span>
+                            <span class="value negative" id="news-negative-count">0</span>
+                        </div>
+                    </div>
+                    <div id="news-summary-note" class="list" style="margin-top: 8px; max-height: 130px;">统计说明加载中...</div>
+                    <div id="news-archive-note" class="list" style="margin-top: 8px; max-height: 130px;">历史库覆盖加载中...</div>
+                    <div id="news-source-stats" class="list" style="margin-top: 8px; max-height: 180px;">来源统计加载中...</div>
+                </div>
+
+                <div class="card news-card news-card-controls">
+                    <h3>筛选新闻</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>币种（可选）</label>
+                            <input type="text" id="news-symbol" placeholder="例如 BTCUSDT">
+                        </div>
+                        <div class="form-group">
+                            <label>时间范围</label>
+                            <select id="news-hours">
+                                <option value="6">6h</option>
+                                <option value="12">12h</option>
+                                <option value="24" selected>24h</option>
+                                <option value="48">48h</option>
+                                <option value="72">72h</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>自动刷新</label>
+                            <select id="news-auto-refresh-sec">
+                                <option value="10">10秒</option>
+                                <option value="15" selected>15秒</option>
+                                <option value="30">30秒</option>
+                                <option value="60">60秒</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>获取条数</label>
+                            <input type="number" id="news-max-records" min="10" max="250" step="1" value="120">
+                        </div>
+                    </div>
+                    <div class="inline-actions">
+                        <button class="btn btn-primary btn-sm" id="news-refresh-btn">刷新列表</button>
+                        <button class="btn btn-sm" id="news-start-engine-btn">启动新闻引擎</button>
+                        <button class="btn btn-primary btn-sm" id="news-pull-btn">获取最新新闻</button>
+                        <button class="btn btn-sm" id="news-archive-backfill-btn">补录历史原文</button>
+                        <button class="btn btn-sm" id="news-backfill-btn">重新提取历史事件</button>
+                        <button class="btn btn-sm" id="news-requeue-btn">补跑失败历史</button>
+                    </div>
+                    <pre id="news-action-output" class="output-box">等待操作...</pre>
+                </div>
+
+                <div class="card news-card news-card-queue">
+                    <h3>模型处理队列</h3>
+                    <div id="news-llm-queue-metrics" class="metrics">
+                        <div class="metric">
+                            <span class="label">待处理</span>
+                            <span class="value total" id="news-llm-pending-count">0</span>
+                        </div>
+                        <div class="metric">
+                            <span class="label">处理中</span>
+                            <span class="value neutral" id="news-llm-running-count">0</span>
+                        </div>
+                        <div class="metric">
+                            <span class="label">已完成</span>
+                            <span class="value positive" id="news-llm-done-count">0</span>
+                        </div>
+                        <div class="metric">
+                            <span class="label">处理失败</span>
+                            <span class="value negative" id="news-llm-retry-count">0</span>
+                        </div>
+                    </div>
+                    <div id="news-llm-queue-note" class="list" style="margin-top: 8px;">队列监控加载中...</div>
+                </div>
+
+                <div class="card news-card news-card-chart">
+                    <h3>事件趋势</h3>
+                    <div class="inline-actions" style="margin-bottom: 8px;">
+                        <label class="u-hint">时间间隔</label>
+                        <select id="news-bucket-granularity" style="width: 120px;">
+                            <option value="5m">5分钟</option>
+                            <option value="15m">15分钟</option>
+                            <option value="1h" selected>1小时</option>
+                            <option value="4h">4小时</option>
+                            <option value="1d">1天</option>
+                        </select>
+                        <span id="news-bucket-meta" class="u-hint">-</span>
+                    </div>
+                    <div id="news-bucket-chart" style="height: 320px;">加载中...</div>
+                    <div id="news-bucket-list" class="list" style="margin-top: 8px; max-height: 220px;">加载中...</div>
+                </div>
+
+                <div class="card news-card news-card-raw">
+                    <h3>未提取事件的新闻</h3>
+                    <div class="inline-actions" style="margin-bottom: 8px;">
+                        <span id="news-unstructured-count" class="u-hint">0 条</span>
+                    </div>
+                    <div id="news-unstructured-list" class="list" style="max-height: 380px;">加载中...</div>
+                </div>
+
+                <div class="card news-card news-card-structured">
+                    <h3>已提取事件</h3>
+                    <div class="inline-actions" style="margin-bottom: 8px;">
+                        <span id="news-structured-count" class="u-hint">0 条</span>
+                    </div>
+                    <div id="news-structured-list" class="list" style="max-height: 480px;">加载中...</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="notification" class="notification"></div>
+    <script charset="utf-8" src="{{ static_asset_url('js/news_tab_runtime.js') }}&amp;build={{ page_build }}"></script>
+    <script defer charset="utf-8" src="{{ static_asset_url('js/ui_presentation.js') }}&amp;build={{ page_build }}"></script>
+</body>
+</html>

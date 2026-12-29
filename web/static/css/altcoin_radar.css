@@ -1,0 +1,259 @@
+/* Keep the dashboard shell and theme. Only the radar tab owns this layout. */
+body.app-page #altcoin-radar {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--text-main);
+    font-variant-numeric: tabular-nums;
+    --rd-gap: 14px;
+    --rd-soft: rgba(var(--accent-rgb), .09);
+
+    [hidden], #altcoin-radar-inspector-shell.is-hidden, #altcoin-radar-inspector-empty:empty,
+    #rd-flags:empty, #altcoin-radar-sparkline:empty, .rd-back { display: none; }
+    button { cursor: pointer; font-family: inherit; }
+    button:disabled { opacity: .55; cursor: default; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .rd-toolbar, .rd-title, .rd-tools, .rd-caption, .rd-context, .rd-board-head, .rd-detail-head, #rd-breadth {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+    }
+    .rd-toolbar, .rd-context, .rd-board-head, .rd-caption { justify-content: space-between; }
+    .rd-toolbar { margin: 0 0 12px; }
+    .rd-title { gap: 14px; }
+    .rd-title h2 { font-size: 20px; font-weight: 650; margin: 0; }
+    .rd-title span, .rd-caption, .rd-context, .rd-foot, #altcoin-radar-selected-subtitle,
+    .rd-fold p, #rd-review p, small { color: var(--text-sub); font-size: 12px; }
+    .rd-title span:first-of-type { padding-right: 14px; border-right: 1px solid var(--border-strong); }
+    .rd-text, .rd-symbol { background: none; border: none; padding: 0; color: var(--accent-soft); font-size: 12px; }
+    .rd-text { white-space: nowrap; }
+    .rd-text:hover, .rd-symbol:hover { text-decoration: underline; }
+    .rd-tools :is(select,input,.btn), .rd-detail-head .btn {
+        padding: 5px 10px;
+        width: auto;
+        margin: 0;
+        min-height: 32px;
+        height: 32px;
+        font: inherit;
+        font-size: 12px;
+        line-height: 1.4;
+        border-radius: 7px;
+    }
+    .rd-tools input[type=search] {
+        width: 148px;
+        color: var(--text-main);
+        background: var(--panel-bg-deep);
+        border: 1px solid var(--border-strong);
+    }
+    .rd-tools input::placeholder { color: var(--text-faint); }
+    .rd-box {
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: var(--ui-card-radius, 12px);
+        min-width: 0;
+    }
+    #rd-watch-panel, .rd-overview { padding: 14px 17px; margin-bottom: var(--rd-gap); }
+    #altcoin-radar-watchlist-list { margin-top: 10px; }
+    #rd-health { margin-top: 10px; background: var(--panel-bg-deep); }
+    #altcoin-radar-warning-list { max-height: 160px; width: 100%; margin: 0; }
+    #rd-breadth { gap: 8px 18px; }
+    #rd-breadth b { color: var(--text-bright); font-size: 14px; margin-left: 4px; }
+    #rd-breadth i {
+        display: block;
+        width: 85px;
+        height: 5px;
+        margin-left: -10px;
+        border-radius: 6px;
+        background: linear-gradient(to right, var(--positive) var(--share), var(--border-strong) var(--share));
+    }
+    .rd-strategies {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 10px;
+        margin: 12px 0 10px;
+    }
+    .rd-strategies button {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        padding: 10px 14px;
+        gap: 3px;
+        font-size: 14px;
+        font-weight: 600;
+        text-align: left;
+        color: var(--text-main);
+        background: var(--panel-bg);
+        border: 1px solid var(--border-subtle);
+        border-radius: 9px;
+    }
+    .rd-strategies b { font-size: 22px; line-height: 1.25; font-weight: 600; }
+    .rd-strategies small { grid-column: 1/-1; font-weight: 400; }
+    .rd-strategies button:hover { border-color: var(--border-strong); }
+    .rd-strategies [aria-pressed=true] {
+        background: var(--rd-soft);
+        border-color: var(--accent);
+        color: var(--accent-soft);
+    }
+    .rd-strategies [data-screen=risk] b, .rd-caution, .rd-star, [data-tone=warn] { color: var(--warning-soft); }
+    .rd-up { color: var(--positive); }
+    .rd-down, [data-tone=danger] { color: var(--negative); }
+    .rd-match { color: var(--accent-soft); }
+    .rd-caption > span { flex: 1 1 320px; }
+    #rd-review { border-top: 1px solid var(--border-subtle); margin-top: 10px; padding-top: 8px; }
+    #rd-history article { display: grid; grid-template-columns: 78px minmax(0,1fr) minmax(0,1fr); gap: 12px; padding: 6px 0; }
+    #rd-review p { margin: 6px 0; }
+    .altcoin-radar-workspace {
+        grid-template-columns: minmax(0, 1fr) clamp(350px, 32%, 480px);
+        grid-template-areas: none;
+        gap: var(--rd-gap);
+        align-items: start;
+    }
+    .rd-board { overflow: hidden; }
+    .rd-board-head { padding: 13px 15px; }
+    #altcoin-radar-table-note { font-size: 15px; scroll-margin-top: 84px; }
+    .rd-board .rd-scroll {
+        min-height: 220px;
+        max-height: clamp(405px, 62vh, 800px);
+        background: transparent;
+        border-width: 1px 0;
+        border-radius: 0;
+    }
+    .rd-scroll .altcoin-radar-table--rank {
+        table-layout: fixed;
+        border-collapse: separate;
+        border-spacing: 0;
+        min-width: 0;
+        font-size: 13px;
+    }
+    .rd-scroll .altcoin-radar-table--rank :is(td,th):nth-child(n) {
+        width: 14%;
+        padding: 9px 7px;
+        text-align: right;
+        white-space: nowrap;
+        line-height: 1.45;
+        border-bottom: 1px solid var(--border-subtle);
+    }
+    .rd-scroll .altcoin-radar-table--rank :is(td,th):first-child {
+        width: 22%;
+        text-align: left;
+        padding-left: 16px;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+    .rd-scroll .altcoin-radar-table--rank :is(td,th):nth-child(6) {
+        width: 22%;
+        text-align: left;
+        padding-left: 16px;
+        white-space: normal;
+    }
+    .rd-scroll .altcoin-radar-table--rank th { position: sticky; top: 0; z-index: 1; font-size: 12px; }
+    .rd-scroll .altcoin-radar-table--rank tr[data-symbol] { cursor: pointer; }
+    .rd-scroll .altcoin-radar-table--rank tbody tr.is-selected {
+        box-shadow: inset 3px 0 var(--accent);
+        background: var(--rd-soft);
+    }
+    .rd-scroll .altcoin-radar-table--rank td.altcoin-radar-empty { height: 180px; text-align: center; width: auto; }
+    .rd-scroll td small { display: block; font-size: 11px; margin-top: 2px; }
+    .rd-symbol { font-size: 14px; font-weight: 650; color: var(--text-bright); }
+    .rd-star { margin-left: 4px; font-size: 12px; }
+    .rd-scroll .altcoin-radar-risk-chip { font-size: 11px; padding: 0; border: none; background: none; color: var(--text-sub); }
+    .rd-scroll .altcoin-radar-risk-chip[data-tone=danger] { color: var(--negative); }
+    .rd-scroll .altcoin-radar-risk-chip[data-tone=control] { color: var(--warning-soft); }
+    .rd-foot { display: grid; gap: 3px; padding: 10px 15px; }
+    #rd-detail {
+        padding: 16px 18px;
+        position: sticky;
+        top: 68px;
+        max-height: calc(100vh - 82px);
+        height: auto;
+        overflow: auto;
+        scroll-margin-top: 82px;
+    }
+    #altcoin-radar-inspector-shell {
+        display: grid;
+        grid-template-columns: minmax(0,1fr);
+        gap: 10px;
+        padding: 0;
+        height: auto;
+        max-height: none;
+        overflow: visible;
+    }
+    #altcoin-radar-inspector-empty { text-align: center; padding: 60px 0; color: var(--text-sub); }
+    #altcoin-radar-selected-symbol { font-size: 19px; overflow-wrap: anywhere; margin-right: auto; }
+    #altcoin-radar-selected-subtitle { margin-top: -7px; }
+    #altcoin-radar-selected-scores { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 4px; }
+    #altcoin-radar-selected-scores small { display: block; font-size: 11px; }
+    #altcoin-radar-selected-scores b { font-size: 13px; overflow-wrap: anywhere; }
+    #altcoin-radar-sparkline svg { display: block; height: 78px; }
+    #rd-flags { color: var(--warning-soft); font-size: 12px; overflow-wrap: anywhere; }
+    .rd-evidence-tabs {
+        display: flex;
+        background: var(--panel-bg-deep);
+        border-radius: 7px;
+        padding: 3px;
+        margin-bottom: 8px;
+    }
+    .rd-evidence-tabs button {
+        background: none;
+        color: var(--text-sub);
+        border: none;
+        border-radius: 5px;
+        flex: 1;
+        padding: 6px 0;
+        font-size: 12px;
+    }
+    .rd-evidence-tabs [aria-pressed=true] { color: var(--accent-soft); background: var(--surface-raised); }
+    .rd-check { display: grid; grid-template-columns: 1fr auto 46px; gap: 6px; padding: 4px 0; color: var(--text-soft); }
+    .rd-check em { font-size: 12px; font-style: normal; text-align: right; }
+    .rd-check em:not(.rd-up) { color: var(--text-sub); }
+    .rd-recent { margin-top: 6px; color: var(--text-sub); font-size: 12px; }
+    .rd-plan { font-size: 12px; line-height: 1.75; margin-top: 8px; padding: 9px 12px; background: var(--rd-soft); border-radius: 6px; }
+    .rd-plan b { color: var(--accent-soft); margin-right: 8px; }
+    .rd-next button { flex: 1; }
+    summary { cursor: pointer; color: var(--text-soft); font-weight: 550; }
+    summary span { color: var(--text-sub); font-weight: 400; font-size: 12px; margin-left: 8px; }
+    .rd-fold { border-top: 1px solid var(--border-subtle); padding: 9px 0 0; }
+    .rd-fold[open] summary { margin-bottom: 8px; }
+    .rd-week { padding: 14px 17px; margin-top: var(--rd-gap); }
+    .rd-week .rd-caption { margin: 12px 0; }
+    .rd-week .altcoin-radar-table--pump { min-width: 840px; }
+    #altcoin-radar-data-quality .list-item { gap: 8px; font-size: 12px; overflow-wrap: anywhere; }
+    @media (max-width: 1120px) {
+        .rd-strategies button { padding: 10px; }
+        .rd-strategies small { font-size: 11px; }
+        .rd-scroll .altcoin-radar-table--rank { font-size: 12px; }
+        .rd-scroll .altcoin-radar-table--rank :is(td,th):nth-child(6) { padding-left: 10px; }
+        .rd-tools input[type=search] { width: 128px; }
+    }
+    @media (max-width: 980px) {
+        .altcoin-radar-workspace { grid-template-columns: minmax(0, 1fr); }
+        #rd-detail { position: static; max-height: none; }
+        .rd-back { display: inline-block; }
+        .rd-strategies small { display: none; }
+        #rd-history article { grid-template-columns: 1fr; gap: 3px; }
+    }
+    @media (max-width: 720px) {
+        --rd-gap: 10px;
+        .rd-overview, #rd-detail, .rd-board-head, .rd-week { padding: 12px; }
+        .rd-toolbar .rd-tools { width: 100%; gap: 6px; }
+        .rd-toolbar .rd-tools :is(select,.btn) { padding-inline: 7px; flex: 1; min-width: 0; }
+        .rd-toolbar .rd-tools select { flex: 1.4; }
+        .rd-title { gap: 8px; }
+        .rd-title h2 { font-size: 17px; }
+        .rd-context, #rd-breadth { gap: 6px 12px; }
+        #rd-breadth i { display: none; }
+        .rd-strategies { gap: 5px; }
+        .rd-strategies button { display: flex; flex-direction: column; padding: 7px 0; font-size: 12px; }
+        .rd-strategies b { font-size: 17px; }
+        .rd-board-head .rd-tools { width: 100%; gap: 5px; }
+        .rd-board-head .rd-tools :is(input,select) { flex: 1; min-width: 0; width: 0; padding-inline: 5px; }
+        .rd-board .rd-scroll { max-height: 56vh; }
+        .rd-scroll .altcoin-radar-table--rank :is(th,td):nth-child(n) { padding: 8px 3px; font-size: 11px; width: 18%; }
+        .rd-scroll .altcoin-radar-table--rank :is(th,td):nth-child(4) { display: none; }
+        .rd-scroll .altcoin-radar-table--rank :is(th,td):first-child { width: 23%; padding-left: 8px; }
+        .rd-scroll .altcoin-radar-table--rank :is(th,td):nth-child(6) { width: 23%; padding-left: 7px; }
+        .rd-scroll .rd-symbol { font-size: 12px; }
+        .rd-scroll .altcoin-radar-risk-line, .rd-scroll td:nth-child(6) small:not(.rd-caution) { display: none; }
+        .rd-foot { display: none; }
+    }
+}
